@@ -1,0 +1,11 @@
+
+###
+# @name login
+POST http://localhost:8000/api/user/login
+content-type: application/json; charset=utf-8
+
+{"username":"w1313123","password":"2323212"}
+### 
+@token = {{login}}
+GET http://localhost:8000/api/user/info
+Authorization: Bearer hywwyccuupbsvokssxbf
