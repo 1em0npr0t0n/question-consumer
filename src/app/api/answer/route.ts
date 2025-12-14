@@ -1,25 +1,39 @@
 import { NextResponse } from 'next/server';
-import { AnswerInfo } from './answerType';
+import { AnswerInfo, ComponentAnswer } from './answerType';
+import { postAnswer } from '@/services/answer';
+import { ReJson } from '@/services/ajax';
 
-function comboData(req: any) {
-  const a = {} as AnswerInfo;
-  a.questionId = req.questionId;
-  for (const key of Object.keys(req)) {
-    if (key !== 'questionId') {
-      a.answerList.push({ componentId: key, value: req[key] });
-    }
-  }
-  return a;
-}
 export async function POST(request: Request) {
   try {
-    const body = await request.formData();
+    const data = await request.formData();
+    const questionId = data.get('questionId');
+    if (!questionId || typeof questionId !== 'string') {
+      throw new Error('questionId error');
+      // return NextResponse.json(
+      //   { error: 'questionId is required' },
+      //   { status: 400 },
+      // );
+    }
+    const answerList: Array<ComponentAnswer> = [];
+    for (const [key, val] of data.entries()) {
+      if (key !== 'questionId' && typeof val === 'string') {
+        answerList.push({ componentId: key, value: val });
+      }
+    }
+    const result: AnswerInfo = {
+      questionId: questionId,
+      answerList: answerList,
+    };
+    const resData = (await postAnswer(result)) as ReJson;
 
-    //const json = await request.json();
-    console.log(comboData(body));
-    return NextResponse.json({}, { status: 200 });
-  } catch (error) {
-    console.log(error);
-    return NextResponse.json({ error: '内部服务器错误' }, { status: 500 });
+    console.log(resData);
+    if (resData.errno === 0) {
+      return NextResponse.redirect(new URL('/success', request.url), 302);
+    } else {
+      return NextResponse.redirect(new URL('/fail', request.url), 302);
+    }
+  } catch (err) {
+    console.log(err);
+    return NextResponse.json({ error: err }, { status: 500 });
   }
 }

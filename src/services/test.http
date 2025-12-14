@@ -1,0 +1,10 @@
+//post test
+POST http://localhost:3001/api/answer
+content-type: application/json; charset=utf-8
+
+{"question":"1","answerList":[
+    {"componentId":"c1","value":"a"}
+    {"componentId":"c2","value":"b"}
+]}
+###
+http://localhost:3001/api/question/answer
