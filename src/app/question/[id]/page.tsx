@@ -10,7 +10,7 @@ export default async function QuestionPage({
   return (
     <main>
       <h1> question page</h1>
-      <form>
+      <form method="post" action={'/api/answer'}>
         <input type="hidden" name="questionId" defaultValue={id} />
         <div className={styles.componentWarpper}>
           <QuestionInput
