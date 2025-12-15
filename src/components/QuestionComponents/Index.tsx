@@ -1,12 +1,28 @@
+import { QuestionInfo, QuestionInfoComponentPropsType } from './QuestionInfo';
 import QuestionInput, {
   QuestionInputComponentPropsType,
 } from './QuestionInput';
+import {
+  QuestionParagraph,
+  QuestionParagraphComponentPropsType,
+} from './QuestionParagraph';
 import QuestionRadio, {
   QuestionRadioComponentPropsType,
 } from './QuestionRadio';
+import QuestionTextarea, {
+  QuestionTextareaComponentPropsType,
+} from './QuestionTextarea';
+import {
+  QuestionTitle,
+  QuestionTitleComponentPropsType,
+} from './QuestionTitle';
 type QuestionComponentProps =
   | QuestionInputComponentPropsType
-  | QuestionRadioComponentPropsType;
+  | QuestionRadioComponentPropsType
+  | QuestionTitleComponentPropsType
+  | QuestionParagraphComponentPropsType
+  | QuestionInfoComponentPropsType
+  | QuestionTextareaComponentPropsType;
 export type ComponentInfoType = {
   fe_id: string;
   type: string;
@@ -30,6 +46,34 @@ export const GetComponent = (comp: ComponentInfoType): React.ReactNode => {
         <QuestionRadio
           fe_id={fe_id}
           props={props as QuestionRadioComponentPropsType}
+        />
+      );
+    case 'questionTitle':
+      return (
+        <QuestionTitle
+          fe_id={fe_id}
+          props={props as QuestionTitleComponentPropsType}
+        />
+      );
+    case 'questionParagraph':
+      return (
+        <QuestionParagraph
+          fe_id={fe_id}
+          props={props as QuestionParagraphComponentPropsType}
+        />
+      );
+    case 'questionInfo':
+      return (
+        <QuestionInfo
+          fe_id={fe_id}
+          props={props as QuestionInfoComponentPropsType}
+        />
+      );
+    case 'questionTextarea':
+      return (
+        <QuestionTextarea
+          fe_id={fe_id}
+          props={props as QuestionTextareaComponentPropsType}
         />
       );
   }
