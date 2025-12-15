@@ -1,3 +1,7 @@
+import {
+  QuestionCheckbox,
+  QuestionCheckboxComponentPropsType,
+} from './QuestionCheck';
 import { QuestionInfo, QuestionInfoComponentPropsType } from './QuestionInfo';
 import QuestionInput, {
   QuestionInputComponentPropsType,
@@ -22,7 +26,8 @@ type QuestionComponentProps =
   | QuestionTitleComponentPropsType
   | QuestionParagraphComponentPropsType
   | QuestionInfoComponentPropsType
-  | QuestionTextareaComponentPropsType;
+  | QuestionTextareaComponentPropsType
+  | QuestionCheckboxComponentPropsType;
 export type ComponentInfoType = {
   fe_id: string;
   type: string;
@@ -74,6 +79,13 @@ export const GetComponent = (comp: ComponentInfoType): React.ReactNode => {
         <QuestionTextarea
           fe_id={fe_id}
           props={props as QuestionTextareaComponentPropsType}
+        />
+      );
+    case 'questionCheckbox':
+      return (
+        <QuestionCheckbox
+          fe_id={fe_id}
+          props={props as QuestionCheckboxComponentPropsType}
         />
       );
   }

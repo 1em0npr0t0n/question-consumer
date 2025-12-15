@@ -24,6 +24,7 @@ export async function POST(request: Request) {
       questionId: questionId,
       answerList: answerList,
     };
+    console.log(result);
     const resData = (await postAnswer(result)) as ReJson;
 
     console.log(resData);
