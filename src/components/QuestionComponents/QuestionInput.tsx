@@ -1,14 +1,17 @@
 import { FC } from 'react';
 import styles from './QuestionInput.module.scss';
-type PropsType = {
+export type QuestionInputComponentPropsType = {
+  title: string;
+  placeholder?: string;
+};
+export type QuestionInputPropsType = {
   fe_id: string;
-  props: {
-    title: string;
-    placeholder?: string;
-  };
+  props: QuestionInputComponentPropsType;
 };
 
-const QuestionInput: FC<PropsType> = (props: PropsType) => {
+const QuestionInput: FC<QuestionInputPropsType> = (
+  props: QuestionInputPropsType,
+) => {
   const fe_id = props.fe_id;
   const { title, placeholder } = props.props;
   return (

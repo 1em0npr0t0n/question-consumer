@@ -1,18 +1,21 @@
 import { FC } from 'react';
 import styles from './QuestionRadio.module.scss';
-type PropsType = {
-  fe_id: string;
-  props: {
-    title: string;
-    isVertical: boolean;
+export type QuestionRadioComponentPropsType = {
+  title: string;
+  isVertical: boolean;
+  value: string;
+  options: Array<{
     value: string;
-    options: Array<{
-      value: string;
-      label: string;
-    }>;
-  };
+    label: string;
+  }>;
 };
-const QuestionRadio: FC<PropsType> = (props: PropsType) => {
+export type QuestionRadioPropsType = {
+  fe_id: string;
+  props: QuestionRadioComponentPropsType;
+};
+const QuestionRadio: FC<QuestionRadioPropsType> = (
+  props: QuestionRadioPropsType,
+) => {
   const { fe_id } = props;
   const { title, isVertical, value, options = [] } = props.props;
   //组合横/竖 css
