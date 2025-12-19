@@ -13,7 +13,7 @@ export type QuestionMain = {
   msg?: string;
 };
 export type QuestionInfo = {
-  id: string;
+  _id: string;
   title: string;
   isPublished?: boolean;
   desc?: string;
@@ -62,11 +62,11 @@ export default async function QuestionPage({ params }: Props) {
 }
 
 export function genQuestionPage({ data }: QuestionMain) {
-  const { id, componentList = [] } = data;
+  const { _id: questionId, componentList = [] } = data;
   return (
     <>
       <form method="post" action={'/api/answer'}>
-        <input type="hidden" name="questionId" defaultValue={id} />
+        <input type="hidden" name="questionId" defaultValue={questionId} />
         {componentList.map(c => {
           return (
             <div key={c.fe_id} className={styles.componentWarpper}>
