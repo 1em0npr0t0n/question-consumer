@@ -1,5 +1,5 @@
 'use client';
-import { FC, useEffect, useState } from 'react';
+import { FC, useState } from 'react';
 import styles from './QuestionCheckbox.module.scss';
 
 export type QuestionCheckboxComponentPropsType = {

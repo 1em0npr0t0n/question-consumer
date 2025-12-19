@@ -1,18 +1,18 @@
 // app/question/error.tsx
 'use client';
 
-import { useEffect } from 'react';
+//import { useEffect } from 'react';
 import Link from 'next/link';
-
+import styles from './error.module.scss';
 interface ErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
 }
 
 export default function ErrorBoundary({ error, reset }: ErrorProps) {
-  useEffect(() => {
-    console.error('页面错误:', error);
-  }, [error]);
+  // useEffect(() => {
+  //   console.error('页面错误:', error);
+  // }, [error]);
 
   // 判断错误类型
   const is404 = error.message.includes('404');
@@ -22,19 +22,19 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
     error.message.includes('401') || error.message.includes('403');
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full text-center">
+    <div className={styles['error-page']}>
+      <div className={styles['error-content']}>
         {/* 不同的图标 */}
         {is404 ? (
-          <div className="text-6xl mb-6">🔍</div>
+          <div className={styles['error-icon']}>🔍</div>
         ) : isServerError ? (
-          <div className="text-6xl mb-6">⚙️</div>
+          <div className={styles['error-icon']}>⚙️</div>
         ) : (
-          <div className="text-6xl mb-6">⚠️</div>
+          <div className={styles['error-icon']}>⚠️</div>
         )}
 
         {/* 不同的标题 */}
-        <h2 className="text-3xl font-bold mb-4">
+        <h2 className={styles['error-title']}>
           {is404
             ? '页面未找到'
             : isServerError
@@ -45,7 +45,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
         </h2>
 
         {/* 不同的描述 */}
-        <p className="text-gray-600 mb-6">
+        <p className={styles['error-description']}>
           {is404
             ? '您访问的页面不存在或已被移除。'
             : isServerError
@@ -55,37 +55,25 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
                 : error.message}
         </p>
 
-        <div className="space-x-4">
+        <div className={styles['error-actions']}>
           {/* 不同的操作按钮 */}
           {is404 || isAuthError ? (
             <>
-              <Link
-                href="/"
-                className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 inline-block"
-              >
+              <Link href="/" className={styles['btn-primary']}>
                 返回首页
               </Link>
               {isAuthError && (
-                <Link
-                  href="/login"
-                  className="px-6 py-2 border border-blue-600 text-blue-600 rounded-md hover:bg-blue-50 inline-block"
-                >
+                <Link href="/login" className={styles['btn-secondary']}>
                   去登录
                 </Link>
               )}
             </>
           ) : (
             <>
-              <button
-                onClick={reset}
-                className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-              >
+              <button onClick={reset} className={styles['btn-primary']}>
                 重试
               </button>
-              <Link
-                href="/"
-                className="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
-              >
+              <Link href="/" className={styles['btn-gray']}>
                 返回首页
               </Link>
             </>
@@ -94,7 +82,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
 
         {/* 技术支持信息 */}
         {isServerError && (
-          <p className="mt-8 text-sm text-gray-500">
+          <p className={styles['support-text']}>
             如果问题持续存在，请联系技术支持
           </p>
         )}

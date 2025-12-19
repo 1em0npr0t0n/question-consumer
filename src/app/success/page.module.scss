@@ -1,0 +1,99 @@
+// 成功页面样式
+.success-page {
+  min-height: 100vh;
+  display: flex;
+  //align-items: center;
+  justify-content: center;
+  background-color: #fff; // 浅蓝色背景，传达积极信号
+  padding: 2rem 1rem;
+
+  .success-content {
+    max-width: 28rem;
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+
+    .success-icon {
+      width: 4rem;
+      height: 4rem;
+      color: #10b981; // 成功绿色
+      margin: 0 auto 1.5rem;
+    }
+
+    .success-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #047857; // 深绿色
+      margin-bottom: 1rem;
+    }
+
+    .success-description {
+      color: #4b5563;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+
+      .highlight {
+        font-weight: 600;
+        color: #059669;
+      }
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+
+      .btn-primary {
+        padding: 0.75rem 1.5rem;
+        background-color: #10b981;
+        color: white;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: #059669;
+        }
+      }
+
+      .btn-secondary {
+        padding: 0.75rem 1.5rem;
+        border: 1px solid #10b981;
+        color: #10b981;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: #d1fae5;
+        }
+      }
+    }
+
+    .success-note {
+      font-size: 0.875rem;
+      color: #6b7280;
+
+      .link {
+        color: #10b981;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+// 响应式设计
+@media (max-width: 640px) {
+  .success-page .success-content,
+  .fail-page .fail-content {
+    .success-actions,
+    .fail-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}

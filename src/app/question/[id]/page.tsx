@@ -1,5 +1,5 @@
-import QuestionInput from '@/components/QuestionComponents/QuestionInput';
-import QuestionRadio from '@/components/QuestionComponents/QuestionRadio';
+//import QuestionInput from '@/components/QuestionComponents/QuestionInput';
+//import QuestionRadio from '@/components/QuestionComponents/QuestionRadio';
 import styles from './page.module.scss';
 import { getQuestion } from '@/services/question';
 import type { Metadata } from 'next';

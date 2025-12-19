@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   try {
     const data = await request.formData();
     const questionId = data.get('questionId');
-    console.log('questionId', data);
+
     if (!questionId || typeof questionId !== 'string') {
       throw new Error('questionId error');
       // return NextResponse.json(
